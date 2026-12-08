@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
-/* Layout: 夜空の表紙（ヒーロー）だけ暗く、本文は明るい便箋の一本道（最大36rem）。プランは縦に3枚、価格はいちばん大きく */
+/* Layout: 夜空の表紙（ヒーロー）だけ暗く、本文は明るい便箋の一本道（最大36rem）。プランは縦に3枚、写真→名前→説明→含まれるもの→価格 */
 :root{
   --paper:#fbf8f3;
   --card:#ffffff;
@@ -21,6 +21,7 @@
   --rose:#b8576a;
   --rose-bg:#fbe9ec;
   --line:#e6dfd1;
+  --mist:#e8ecf6;
   --display:"Shippori Mincho","Yu Mincho","YuMincho","Hiragino Mincho ProN",serif;
   --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
   color-scheme:light;
@@ -29,6 +30,7 @@ html{background:var(--paper)}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.9;letter-spacing:.02em}
 h1,h2,h3{font-family:var(--display);font-weight:800;margin:0;text-wrap:balance;letter-spacing:.04em;line-height:1.5}
 p{margin:0}
+rt{font-family:var(--body);font-weight:500;font-size:.45em;letter-spacing:.1em;color:var(--gold)}
 .inner{max-width:36rem;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 
 /* 表紙 */
@@ -45,6 +47,16 @@ h2{font-size:1.45rem;text-align:center;color:var(--navy)}
 h2 .en{display:block;font-family:var(--body);font-weight:700;font-size:.8rem;letter-spacing:.25em;color:var(--gold);margin-bottom:.2rem}
 .big{font-weight:700;color:var(--navy)}
 
+/* 霊結石について */
+.why{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.3rem;display:flex;flex-direction:column;gap:.8rem}
+.why h3{font-size:1.15rem;color:var(--navy)}
+.dots{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.dots li{display:grid;grid-template-columns:1.1rem 1fr;gap:.4rem}
+.dots li::before{content:"";width:7px;height:7px;margin-top:.8em;background:var(--gold);transform:rotate(45deg)}
+.limited{background:var(--rose-bg);border-radius:14px;padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:.6rem}
+.limited .ttl{font-weight:700;color:var(--rose);text-align:center}
+.limited .dots li::before{background:var(--rose)}
+
 /* 内と外 */
 .duo{display:flex;flex-direction:column;gap:.9rem}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:.4rem}
@@ -56,11 +68,6 @@ h2 .en{display:block;font-family:var(--body);font-weight:700;font-size:.8rem;let
 /* 石 */
 .stones{display:flex;flex-direction:column;gap:.8rem}
 .stone{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem}
-.stone>div{min-width:0}
-.orb{width:72px;height:72px;border-radius:50%;box-shadow:0 4px 14px rgba(40,40,80,.18),inset -6px -8px 14px rgba(0,0,0,.18)}
-.orb.rutile{background:repeating-linear-gradient(62deg,transparent 0 9px,rgba(196,150,52,.8) 9px 10px,transparent 10px 17px),repeating-linear-gradient(-38deg,transparent 0 13px,rgba(214,170,74,.65) 13px 14px,transparent 14px 22px),radial-gradient(circle at 34% 30%,#fffdf4,#ece1c6 45%,#bca473 100%)}
-.orb.pearl{background:radial-gradient(circle at 34% 30%,#ffffff,#f6eee6 30%,#e8d6d8 58%,#cdb8c2 82%,#ad98a3 100%)}
-.orb.crystal{background:conic-gradient(from 20deg,rgba(255,255,255,.6),rgba(180,200,230,.3),rgba(255,255,255,.7),rgba(160,185,225,.25),rgba(255,255,255,.6)),radial-gradient(circle at 35% 30%,#ffffff,#e2ebf7 45%,#a3b8d6 100%)}
 .stone .tag{font-size:.85rem;font-weight:700;color:var(--gold)}
 .stone h3{font-size:1.15rem;color:var(--navy)}
 .stone p{font-size:.95rem;color:var(--sub);line-height:1.8}
@@ -75,6 +82,15 @@ ol.steps span{font-size:.95rem;color:var(--sub)}
 .note{font-size:.95rem;color:var(--sub);text-align:center}
 .note strong{color:var(--rose)}
 
+/* 写真（額装） */
+.photo{position:relative;margin:0;border-radius:18px;padding:12px;background:radial-gradient(120% 90% at 50% 0%,#ffffff 0%,var(--mist) 70%,#d9dff0 100%);box-shadow:0 8px 24px rgba(22,32,74,.10)}
+.photo .frame{border:1px solid rgba(168,130,47,.55);border-radius:12px;padding:6px;background:#fff}
+.photo img{display:block;width:100%;height:auto;border-radius:8px}
+.photo .spark{position:absolute;color:var(--gold);font-size:1rem;line-height:1}
+.photo .s1{top:4px;left:8px}.photo .s2{top:4px;right:8px}.photo .s3{bottom:4px;left:8px}.photo .s4{bottom:4px;right:8px}
+.photo figcaption{text-align:center;font-family:var(--display);font-weight:600;font-size:.95rem;color:var(--navy);padding-top:.5rem;letter-spacing:.1em}
+.disclaimer{font-size:.85rem;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;line-height:1.8}
+
 /* プラン */
 .plans{display:flex;flex-direction:column;gap:1.4rem}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.5rem 1.3rem;display:flex;flex-direction:column;gap:.9rem}
@@ -84,9 +100,9 @@ ol.steps span{font-size:.95rem;color:var(--sub)}
 .badge.gold{background:var(--gold)}
 .badge.rose{background:var(--rose)}
 .plan .type{font-size:.9rem;font-weight:700;color:var(--gold)}
-.plan h3{font-size:1.35rem;color:var(--navy)}
-.plan h3 .plus2{display:block;font-size:.95em}
-.plan p{color:var(--ink)}
+.plan h3{font-size:1.4rem;color:var(--navy)}
+.plan h3 .plus2{display:block;font-size:.85em}
+.plan .catch{font-family:var(--display);font-weight:600;color:var(--rose);font-size:1.02rem}
 .incl{background:var(--paper);border-radius:12px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
 .incl .lbl{font-size:.85rem;font-weight:700;color:var(--sub)}
 .incl ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.3rem}
@@ -103,7 +119,7 @@ ol.steps span{font-size:.95rem;color:var(--sub)}
 .price .save{font-size:.9rem;font-weight:700;color:var(--gold);background:var(--gold-bg);border-radius:999px;padding:.05rem .9rem}
 .compare{overflow-x:auto}
 .compare table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--card);border-radius:12px;overflow:hidden}
-.compare th,.compare td{padding:.6rem .5rem;text-align:center;border-bottom:1px solid var(--line)}
+.compare th,.compare td{padding:.6rem .45rem;text-align:center;border-bottom:1px solid var(--line)}
 .compare th{font-family:var(--display);color:var(--navy);font-size:.95rem}
 .compare td:first-child,.compare th:first-child{text-align:left;color:var(--sub);font-weight:700}
 .compare .on{color:var(--gold);font-weight:700}
@@ -111,8 +127,10 @@ ol.steps span{font-size:.95rem;color:var(--sub)}
 .compare .col3{background:var(--gold-bg)}
 
 /* 特典 */
+.giftgroup{display:flex;flex-direction:column;gap:.8rem}
+.giftgroup .ghead{font-weight:700;color:var(--navy);text-align:center}
 .gift{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem}
-.gift h3{font-size:1.2rem;color:var(--navy)}
+.gift h3{font-size:1.15rem;color:var(--navy)}
 .gift .val{font-size:.9rem;font-weight:700;color:var(--gold)}
 
 /* 申し込み */
@@ -143,6 +161,29 @@ footer{text-align:center;font-size:.85rem;color:var(--sub);padding-block:0 2.5re
 
 <main><div class="inner">
 
+<section aria-labelledby="h0s">
+  <h2 id="h0s"><span class="en">ABOUT</span>霊結石について</h2>
+  <div class="why">
+    <h3>なぜ、いま「石の力」なのか</h3>
+    <p>想いが深い方ほど、その想いを受け止めておく場所が必要です。けれど、誰にも話せない想いは、トーク画面の中や、ご自分の胸の内だけに溜まっていきがちです。</p>
+    <ul class="dots">
+      <li><span>石は古くから、祈りを留めて身に着ける「お守り」として大切にされてきました。</span></li>
+      <li><span>霊結石には、鑑定書でお伝えした守護神の光を留めます。毎日あなたの手首で、その光が寄り添い続けます。</span></li>
+      <li><span>心が揺れたとき、手首の石にそっと触れるだけで、整えた心を思い出せます。</span></li>
+    </ul>
+  </div>
+  <div class="limited">
+    <p class="ttl">【期間限定・特別価格】でご案内しています</p>
+    <p>鑑定を受けた方の中でも、とくに今、ご縁が動こうとしている方にだけお送りしています。</p>
+    <ul class="dots">
+      <li><span>返事を待って胸を痛める毎日から抜け出し、心穏やかに過ごしたい</span></li>
+      <li><span>大切な人と、もう一度自然に言葉を交わせる関係になりたい</span></li>
+      <li><span>ご自分を大切にしながら、望む未来を迎えたい</span></li>
+    </ul>
+    <p>そんな願いをお持ちの方に、ぜひお届けしたいと願っております。</p>
+  </div>
+</section>
+
 <section aria-labelledby="h1s">
   <h2 id="h1s"><span class="en">INSIDE &amp; OUTSIDE</span>祈祷で整え、石で守る</h2>
   <p>想いが深い方ほど、心の奥に、誰にも話せない寂しさや疲れが少しずつ溜まっていきます。だからこそ、<span class="big">内側を整えることと、外側から守ること</span>の両方が大切です。</p>
@@ -157,17 +198,18 @@ footer{text-align:center;font-size:.85rem;color:var(--sub);padding-block:0 2.5re
 <section aria-labelledby="h2s">
   <h2 id="h2s"><span class="en">THREE STONES</span>霊結石に込める三つの石</h2>
   <div class="stones">
-    <div class="stone"><div><p class="tag">引き寄せる石</p><h3>ルチルクォーツ</h3><p>透明な石の中に金の針が走る石。望むご縁と流れを引き寄せます。</p></div></div>
-    <div class="stone"><div><p class="tag">受け取る石</p><h3>パール</h3><p>やわらかな光をまとう石。愛を素直に受け取れる心を育てます。</p></div></div>
-    <div class="stone"><div><p class="tag">整えて守る石</p><h3>水晶</h3><p>澄みきった石。揺れやすい心を整え、守り続けます。</p></div></div>
+    <div class="stone"><p class="tag">引き寄せる石</p><h3>ルチルクォーツ</h3><p>透明な石の中に金の針が走る石。望むご縁と流れを引き寄せます。</p></div>
+    <div class="stone"><p class="tag">受け取る石</p><h3>パール</h3><p>やわらかな光をまとう石。愛を素直に受け取れる心を育てます。</p></div>
+    <div class="stone"><p class="tag">整えて守る石</p><h3>水晶</h3><p>澄みきった石。揺れやすい心を整え、守り続けます。</p></div>
   </div>
+  <p class="note">この三つを中心に、お一人お一人の波動に響き合う石を選んで組み合わせます。</p>
 </section>
 
 <section aria-labelledby="h3s">
   <h2 id="h3s"><span class="en">HANDMADE</span>霊結石ができるまで</h2>
   <ol class="steps">
     <li><div><b>波動を読む</b><span>鑑定書をもとに、あなたの願いの根っこにある波動を読み取ります。</span></div></li>
-    <li><div><b>石の粒を選ぶ</b><span>三つの石の中から、その波動に響き合う粒を一つずつ選びます。</span></div></li>
+    <li><div><b>石の粒を選ぶ</b><span>その波動に響き合う粒を、一つずつ選びます。</span></div></li>
     <li><div><b>浄化と調律</b><span>一粒ずつ浄化と調律を重ね、鑑定書でお伝えした守護神の光を留めます。</span></div></li>
     <li><div><b>お守りに仕立てて届ける</b><span>腕に着けるお守りに仕立てて、お手もとへお届けします。</span></div></li>
   </ol>
@@ -179,32 +221,48 @@ footer{text-align:center;font-size:.85rem;color:var(--sub);padding-block:0 2.5re
   <div class="plans">
 
     <article class="plan">
+      
       <div class="badges"><span class="badge">人気No.2</span></div>
       <p class="type">霊結石のみ</p>
-      <h3>霊結石「守護」</h3>
-      <p>返事を待つ夜の寂しさや不安を鎮め、ご自分を大切にできる落ち着きを取り戻すための霊結石です。</p>
-      <div class="incl"><p class="lbl">含まれるもの</p><ul><li>霊結石（ルチルクォーツ・パール・水晶）</li></ul></div>
+      <h3><ruby>星灯<rt>ほしあかり</rt></ruby>の霊結石</h3>
+      <p class="catch">暗い夜にも、足もとを照らし続ける灯り</p>
+      <p>返事を待つ夜の寂しさや、先の見えない不安を鎮め、ご自分を大切にできる落ち着きを取り戻すための霊結石です。星の灯りのように、どんなに暗い夜でも、あなたの足もとを静かに照らし続けます。はじめて霊結石を迎える方に、いちばん選ばれているお守りです。</p>
+      <div class="incl"><p class="lbl">含まれるもの</p><ul>
+        <li>星灯の霊結石</li>
+        <li>特典：清めの水晶床（浄化用さざれ水晶）</li>
+        <li>特典：結縁の祈り音（ヒーリング音源）</li>
+      </ul></div>
       <div class="price"><p class="was">通常 <s>84,800円</s></p><p class="now"><small>特別価格</small>34,800<em>円</em></p><p class="save">50,000円おトク</p></div>
     </article>
 
     <article class="plan">
+      
       <div class="badges"><span class="badge gold">人気No.1</span></div>
       <p class="type">祈祷＋霊結石のセット</p>
-      <h3>霊結石「結縁」<span class="plus2">＋ 唯一愛結縁祈祷</span></h3>
+      <h3><ruby>月結<rt>つきむすび</rt></ruby>の霊結石<span class="plus2">＋ 唯一愛結縁祈祷</span></h3>
+      <p class="catch">ほどけかけたご縁の糸を、月の光で結び直す</p>
       <p>祈祷で心の澱を浄化してご縁の糸を結び直し、霊結石で、お相手様の態度に左右されない穏やかな心を守ります。内と外の両方から整える、いちばん選ばれているプランです。</p>
-      <div class="incl"><p class="lbl">含まれるもの</p><ul><li>唯一愛結縁祈祷（浄化の祈り・結縁の祈り）</li><li>霊結石（ルチルクォーツ・パール・水晶）</li><li>特典：祈祷のご報告書</li><li>特典：清めの水晶床（浄化用さざれ水晶）</li><li>特典：結縁の祈り音（ヒーリング音源）</li></ul></div>
+      <div class="incl"><p class="lbl">含まれるもの</p><ul>
+        <li>唯一愛結縁祈祷（浄化の祈り・結縁の祈り）</li>
+        <li>月結の霊結石</li>
+        <li>特典：祈祷のご報告書</li>
+        <li>特典：清めの水晶床（浄化用さざれ水晶）</li>
+        <li>特典：結縁の祈り音（ヒーリング音源）</li>
+      </ul></div>
       <div class="price"><p class="was">通常 <s>120,000円</s></p><p class="now"><small>特別価格</small>49,800<em>円</em></p><p class="save">70,200円おトク</p></div>
     </article>
 
     <article class="plan best">
+      
       <div class="badges"><span class="badge gold">満足度No.1</span></div>
       <p class="type">祈祷＋霊結石の最上位セット</p>
-      <h3>霊結石「天命」<span class="plus2">＋ 唯一愛結縁・統合祈祷</span></h3>
+      <h3><ruby>暁光<rt>ぎょうこう</rt></ruby>の霊結石<span class="plus2">＋ 唯一愛結縁・統合祈祷</span></h3>
+      <p class="catch">長い夜を越えて、夜明けの光へ</p>
       <p>浄化の祈り、結縁の祈りに、<span class="big">天命の祈り</span>を重ねて一つに統合した、マリアの祈祷の中でいちばん深い祈祷です。鑑定書でお伝えした前世から続く、根本のブロックまで解き、あなた本来の力を目覚めさせます。</p>
       <p>さらにこのプランの霊結石には、守護神のさらに上におられる<span class="big">高次の存在の霊力</span>を、祈りを重ねてたっぷりと宿します。三つのプランの中で、最も強い霊的エネルギーが込められた霊結石です。</p>
       <div class="incl"><p class="lbl">含まれるもの</p><ul>
         <li>唯一愛結縁・統合祈祷（浄化の祈り・結縁の祈り・天命の祈り）</li>
-        <li>霊結石（ルチルクォーツ・パール・水晶）</li>
+        <li>暁光の霊結石</li>
         <li class="only">高次の存在の霊力を宿す祈り（このプランだけ）</li>
         <li>特典：祈祷のご報告書</li>
         <li>特典：清めの水晶床（浄化用さざれ水晶）</li>
@@ -216,18 +274,20 @@ footer{text-align:center;font-size:.85rem;color:var(--sub);padding-block:0 2.5re
 
   </div>
 
+  
+
   <div class="compare">
     <table>
-      <thead><tr><th></th><th>守護</th><th>結縁</th><th class="col3">天命</th></tr></thead>
+      <thead><tr><th></th><th>星灯</th><th>月結</th><th class="col3">暁光</th></tr></thead>
       <tbody>
         <tr><td>霊結石</td><td class="on">✓</td><td class="on">✓</td><td class="on col3">✓</td></tr>
+        <tr><td>清めの水晶床</td><td class="on">✓</td><td class="on">✓</td><td class="on col3">✓</td></tr>
+        <tr><td>結縁の祈り音</td><td class="on">✓</td><td class="on">✓</td><td class="on col3">✓</td></tr>
         <tr><td>浄化の祈り</td><td class="off">―</td><td class="on">✓</td><td class="on col3">✓</td></tr>
         <tr><td>結縁の祈り</td><td class="off">―</td><td class="on">✓</td><td class="on col3">✓</td></tr>
+        <tr><td>祈祷のご報告書</td><td class="off">―</td><td class="on">✓</td><td class="on col3">✓</td></tr>
         <tr><td>天命の祈り</td><td class="off">―</td><td class="off">―</td><td class="on col3">✓</td></tr>
         <tr><td>高次の存在の霊力</td><td class="off">―</td><td class="off">―</td><td class="on col3">✓</td></tr>
-        <tr><td>祈祷のご報告書</td><td class="off">―</td><td class="on">✓</td><td class="on col3">✓</td></tr>
-        <tr><td>清めの水晶床</td><td class="off">―</td><td class="on">✓</td><td class="on col3">✓</td></tr>
-        <tr><td>結縁の祈り音</td><td class="off">―</td><td class="on">✓</td><td class="on col3">✓</td></tr>
         <tr><td>アフター鑑定</td><td class="off">―</td><td class="off">―</td><td class="on col3">1回</td></tr>
       </tbody>
     </table>
@@ -235,26 +295,35 @@ footer{text-align:center;font-size:.85rem;color:var(--sub);padding-block:0 2.5re
 </section>
 
 <section aria-labelledby="h5s">
-  <h2 id="h5s"><span class="en">GIFTS</span>セットプランの特典<br>（すべて無料）</h2>
-  <div class="gift">
-    <h3>祈祷のご報告書</h3>
-    <p class="val">通常 6,980円相当 ／「結縁」「天命」</p>
-    <p>祈祷を終えたあとに、祈祷のあいだにわたくしに視えたことと、これからの過ごし方を、あなたお一人に宛てた文章にしてお送りします。</p>
+  <h2 id="h5s"><span class="en">GIFTS</span>特典（すべて無料）</h2>
+  <div class="giftgroup">
+    <p class="ghead">すべてのプランに</p>
+    <div class="gift">
+      <h3>清めの水晶床（浄化用さざれ水晶）</h3>
+      <p class="val">通常 5,000円相当</p>
+      <p>霊結石を休ませる、小さな水晶の床です。夜、外した霊結石をこの上に置くと、一日に受けた揺れが清められ、翌朝また澄んだ状態で身に着けられます。</p>
+    </div>
+    <div class="gift">
+      <h3>結縁の祈り音（ヒーリング音源）</h3>
+      <p class="val">通常 4,000円相当</p>
+      <p>眠る前や、心が揺れたときに聴いていただく音です。霊結石を手に包んで聴くと、整えた心の状態を思い出しやすくなります。</p>
+    </div>
   </div>
-  <div class="gift">
-    <h3>清めの水晶床（浄化用さざれ水晶）</h3>
-    <p class="val">通常 5,000円相当 ／「結縁」「天命」</p>
-    <p>霊結石を休ませる、小さな水晶の床です。夜、外した霊結石をこの上に置くと、一日に受けた揺れが清められ、翌朝また澄んだ状態で身に着けられます。</p>
+  <div class="giftgroup">
+    <p class="ghead">「月結」「暁光」に</p>
+    <div class="gift">
+      <h3>祈祷のご報告書</h3>
+      <p class="val">通常 6,980円相当</p>
+      <p>祈祷を終えたあとに、祈祷のあいだにわたくしに視えたことと、これからの過ごし方を、あなたお一人に宛てた文章にしてお送りします。</p>
+    </div>
   </div>
-  <div class="gift">
-    <h3>結縁の祈り音（ヒーリング音源）</h3>
-    <p class="val">通常 4,000円相当 ／「結縁」「天命」</p>
-    <p>眠る前や、心が揺れたときに聴いていただく音です。霊結石を手に包んで聴くと、祈祷で整えた心の状態を思い出しやすくなります。</p>
-  </div>
-  <div class="gift">
-    <h3>霊視アフター鑑定</h3>
-    <p class="val">通常 6,980円相当 ／「天命」だけ・1回</p>
-    <p>お相手様の様子に変化があったときや、こんなときどうすればいいの、と迷われたときに、ご質問を一つお送りください。わたくしが改めて波動を視て、文章でお答えいたします。</p>
+  <div class="giftgroup">
+    <p class="ghead">「暁光」だけに</p>
+    <div class="gift">
+      <h3>霊視アフター鑑定（1回）</h3>
+      <p class="val">通常 6,980円相当</p>
+      <p>お相手様の様子に変化があったときや、こんなときどうすればいいの、と迷われたときに、ご質問を一つお送りください。わたくしが改めて波動を視て、文章でお答えいたします。</p>
+    </div>
   </div>
 </section>
 
@@ -262,9 +331,9 @@ footer{text-align:center;font-size:.85rem;color:var(--sub);padding-block:0 2.5re
   <h2 id="h6s"><span class="en">HOW TO APPLY</span>お申し込み方法</h2>
   <p>ご希望のプラン名を、マリアのLINEにひと言お送りください。お支払い方法をご案内いたします。</p>
   <div class="copy" role="group" aria-label="プラン名をコピー">
-    <button type="button" id="c1" data-t="霊結石「守護」">「守護」のプラン名をコピー</button>
-    <button type="button" id="c2" data-t="霊結石「結縁」＋唯一愛結縁祈祷">「結縁」のプラン名をコピー</button>
-    <button type="button" id="c3" data-t="霊結石「天命」＋唯一愛結縁・統合祈祷">「天命」のプラン名をコピー</button>
+    <button type="button" id="c1" data-t="星灯の霊結石">「星灯の霊結石」をコピー</button>
+    <button type="button" id="c2" data-t="月結の霊結石＋唯一愛結縁祈祷">「月結の霊結石」をコピー</button>
+    <button type="button" id="c3" data-t="暁光の霊結石＋唯一愛結縁・統合祈祷">「暁光の霊結石」をコピー</button>
   </div>
   <p class="toast" id="toast" aria-live="polite"></p>
   <p class="small">特別価格は、詳細をお送りしてから24時間以内にご希望いただいた方に限ります。<br>ご予算やご状況もおありかと存じますので、決して無理のない範囲でご検討くださいね。</p>
