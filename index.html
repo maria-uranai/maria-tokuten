@@ -30,7 +30,7 @@ html{background:var(--paper)}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.9;letter-spacing:.02em}
 h1,h2,h3{font-family:var(--display);font-weight:800;margin:0;text-wrap:balance;letter-spacing:.04em;line-height:1.5}
 p{margin:0}
-rt{font-family:var(--body);font-weight:500;font-size:.45em;letter-spacing:.1em;color:var(--gold)}
+rt{font-family:var(--body);font-weight:500;font-size:.4em;letter-spacing:0;color:var(--gold)}
 .inner{max-width:36rem;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 
 /* 表紙 */
@@ -156,7 +156,12 @@ ol.steps span{font-size:.95rem;color:var(--sub)}
 .copy button:focus-visible{outline:3px solid #ecd9a8;outline-offset:2px}
 .toast{min-height:1.5em;font-size:.92rem;color:#ecd9a8}
 .cta .small{font-size:.88rem;color:#d9dcea}
-footer{text-align:center;font-size:.85rem;color:var(--sub);padding-block:0 2.5rem}
+footer{text-align:center;font-size:.85rem;color:var(--sub);padding:0 18px 2.5rem}
+.nw{display:inline-block}
+p,li,.bubble,.disclaimer,.note{text-wrap:pretty}
+body{line-break:strict}
+h1,h2,h3{word-break:auto-phrase}
+.limited .ttl,.plan .catch,.gift h3,.cta .small,footer{text-wrap:balance}
 @media (max-width:380px){body{font-size:16px}.price .now{font-size:2.1rem}}
 </style>
 </head>
@@ -185,7 +190,7 @@ footer{text-align:center;font-size:.85rem;color:var(--sub);padding-block:0 2.5re
     </ul>
   </div>
   <div class="limited">
-    <p class="ttl">【期間限定・特別価格】でご案内しています</p>
+    <p class="ttl"><span class="nw">【期間限定・特別価格】</span><span class="nw">でご案内しています</span></p>
     <p>鑑定を受けた方の中でも、とくに今、ご縁が動こうとしている方にだけお送りしています。</p>
     <ul class="dots">
       <li><span>返事を待って胸を痛める毎日から抜け出し、心穏やかに過ごしたい</span></li>
@@ -208,12 +213,12 @@ footer{text-align:center;font-size:.85rem;color:var(--sub);padding-block:0 2.5re
       <div class="badges"><span class="badge">人気No.2</span></div>
       <p class="type">霊結石のみ</p>
       <h3><ruby>星灯<rt>ほしあかり</rt></ruby>の霊結石</h3>
-      <p class="catch">暗い夜にも、足もとを照らし続ける灯り</p>
+      <p class="catch"><span class="nw">暗い夜にも、</span><span class="nw">足もとを照らし続ける灯り</span></p>
       <p>返事を待つ夜の寂しさや、先の見えない不安を鎮め、ご自分を大切にできる落ち着きを取り戻すための霊結石です。星の灯りのように、どんなに暗い夜でも、あなたの足もとを静かに照らし続けます。はじめて霊結石を迎える方に、いちばん選ばれているお守りです。</p>
       <div class="incl"><p class="lbl">含まれるもの</p><ul>
         <li>星灯の霊結石</li>
-        <li>特典：清めの水晶床（浄化用さざれ水晶）</li>
-        <li>特典：結縁の祈り音（ヒーリング音源）</li>
+        <li><span>特典：清めの水晶床<span class="nw">（浄化用さざれ水晶）</span></span></li>
+        <li><span>特典：結縁の祈り音<span class="nw">（ヒーリング音源）</span></span></li>
       </ul></div>
       <div class="price"><p class="was">通常 <s>84,800円</s></p><p class="now"><small>特別価格</small>34,800<em>円</em></p><p class="save">50,000円おトク</p></div>
     </article>
@@ -223,14 +228,14 @@ footer{text-align:center;font-size:.85rem;color:var(--sub);padding-block:0 2.5re
       <div class="badges"><span class="badge gold">人気No.1</span></div>
       <p class="type">祈祷＋霊結石のセット</p>
       <h3><ruby>月結<rt>つきむすび</rt></ruby>の霊結石<span class="plus2">＋ 唯一愛結縁祈祷</span></h3>
-      <p class="catch">ほどけかけたご縁の糸を、月の光で結び直す</p>
+      <p class="catch"><span class="nw">ほどけかけたご縁の糸を、</span><span class="nw">月の光で結び直す</span></p>
       <p>祈祷で心の澱を浄化してご縁の糸を結び直し、霊結石で、お相手様の態度に左右されない穏やかな心を守ります。内と外の両方から整える、いちばん選ばれているプランです。</p>
       <div class="incl"><p class="lbl">含まれるもの</p><ul>
-        <li>唯一愛結縁祈祷（浄化の祈り・結縁の祈り）</li>
+        <li><span>唯一愛結縁祈祷（<span class="nw">浄化の祈り・</span><span class="nw">結縁の祈り）</span></span></li>
         <li>月結の霊結石</li>
         <li>特典：祈祷のご報告書</li>
-        <li>特典：清めの水晶床（浄化用さざれ水晶）</li>
-        <li>特典：結縁の祈り音（ヒーリング音源）</li>
+        <li><span>特典：清めの水晶床<span class="nw">（浄化用さざれ水晶）</span></span></li>
+        <li><span>特典：結縁の祈り音<span class="nw">（ヒーリング音源）</span></span></li>
       </ul></div>
       <div class="price"><p class="was">通常 <s>120,000円</s></p><p class="now"><small>特別価格</small>49,800<em>円</em></p><p class="save">70,200円おトク</p></div>
     </article>
@@ -240,17 +245,17 @@ footer{text-align:center;font-size:.85rem;color:var(--sub);padding-block:0 2.5re
       <div class="badges"><span class="badge gold">満足度No.1</span></div>
       <p class="type">祈祷＋霊結石の最上位セット</p>
       <h3><ruby>暁光<rt>ぎょうこう</rt></ruby>の霊結石<span class="plus2">＋ 唯一愛結縁・統合祈祷</span></h3>
-      <p class="catch">長い夜を越えて、夜明けの光へ</p>
+      <p class="catch"><span class="nw">長い夜を越えて、</span><span class="nw">夜明けの光へ</span></p>
       <p>浄化の祈り、結縁の祈りに、<span class="big">天命の祈り</span>を重ねて一つに統合した、マリアの祈祷の中でいちばん深い祈祷です。鑑定書でお伝えした前世から続く、根本のブロックまで解き、あなた本来の力を目覚めさせます。</p>
       <p>さらにこのプランの霊結石には、守護神のさらに上におられる<span class="big">高次の存在の霊力</span>を、祈りを重ねてたっぷりと宿します。三つのプランの中で、最も強い霊的エネルギーが込められた霊結石です。</p>
       <div class="incl"><p class="lbl">含まれるもの</p><ul>
-        <li>唯一愛結縁・統合祈祷（浄化の祈り・結縁の祈り・天命の祈り）</li>
+        <li><span>唯一愛結縁・統合祈祷（<span class="nw">浄化の祈り・</span><span class="nw">結縁の祈り・</span><span class="nw">天命の祈り）</span></span></li>
         <li>暁光の霊結石</li>
-        <li class="only">高次の存在の霊力を宿す祈り（このプランだけ）</li>
+        <li class="only"><span>高次の存在の霊力を宿す祈り<span class="nw">（このプランだけ）</span></span></li>
         <li>特典：祈祷のご報告書</li>
-        <li>特典：清めの水晶床（浄化用さざれ水晶）</li>
-        <li>特典：結縁の祈り音（ヒーリング音源）</li>
-        <li class="only">特典：霊視アフター鑑定 1回（このプランだけ）</li>
+        <li><span>特典：清めの水晶床<span class="nw">（浄化用さざれ水晶）</span></span></li>
+        <li><span>特典：結縁の祈り音<span class="nw">（ヒーリング音源）</span></span></li>
+        <li class="only"><span>特典：霊視アフター鑑定 1回<span class="nw">（このプランだけ）</span></span></li>
       </ul></div>
       <div class="price"><p class="was">通常 <s>189,800円</s></p><p class="now"><small>特別価格</small>79,800<em>円</em></p><p class="save">110,000円おトク</p></div>
     </article>
@@ -284,12 +289,12 @@ footer{text-align:center;font-size:.85rem;color:var(--sub);padding-block:0 2.5re
   <div class="giftgroup">
     <p class="ghead">すべてのプランに</p>
     <div class="gift">
-      <h3>清めの水晶床（浄化用さざれ水晶）</h3>
+      <h3><span class="nw">清めの水晶床</span><span class="nw">（浄化用さざれ水晶）</span></h3>
       <p class="val">通常 5,000円相当</p>
       <p>霊結石を休ませる、小さな水晶の床です。夜、外した霊結石をこの上に置くと、一日に受けた揺れが清められ、翌朝また澄んだ状態で身に着けられます。</p>
     </div>
     <div class="gift">
-      <h3>結縁の祈り音（ヒーリング音源）</h3>
+      <h3><span class="nw">結縁の祈り音</span><span class="nw">（ヒーリング音源）</span></h3>
       <p class="val">通常 4,000円相当</p>
       <p>眠る前や、心が揺れたときに聴いていただく音です。霊結石を手に包んで聴くと、整えた心の状態を思い出しやすくなります。</p>
     </div>
@@ -352,19 +357,19 @@ footer{text-align:center;font-size:.85rem;color:var(--sub);padding-block:0 2.5re
 
 <section class="cta" aria-labelledby="h6s">
   <h2 id="h6s"><span class="en">HOW TO APPLY</span>お申し込み方法</h2>
-  <p>ご希望のプラン名を、マリアのLINEにひと言お送りください。お支払い方法をご案内いたします。</p>
+  <p><span class="nw">ご希望のプラン名を、</span><span class="nw">マリアのLINEに</span><span class="nw">ひと言お送りください。</span><br><span class="nw">お支払い方法を</span><span class="nw">ご案内いたします。</span></p>
   <div class="copy" role="group" aria-label="プラン名をコピー">
     <button type="button" id="c1" data-t="星灯の霊結石">「星灯の霊結石」をコピー</button>
     <button type="button" id="c2" data-t="月結の霊結石＋唯一愛結縁祈祷">「月結の霊結石」をコピー</button>
     <button type="button" id="c3" data-t="暁光の霊結石＋唯一愛結縁・統合祈祷">「暁光の霊結石」をコピー</button>
   </div>
   <p class="toast" id="toast" aria-live="polite"></p>
-  <p class="small">特別価格は、詳細をお送りしてから24時間以内にご希望いただいた方に限ります。<br>ご予算やご状況もおありかと存じますので、決して無理のない範囲でご検討くださいね。</p>
+  <p class="small">特別価格は、<span class="nw">詳細をお送りしてから</span><span class="nw">24時間以内に</span><span class="nw">ご希望いただいた方に</span><span class="nw">限ります。</span><br>ご予算やご状況もおありかと存じますので、決して無理のない範囲でご検討くださいね。</p>
 </section>
 
 </div></main>
 
-<footer>マリア ／ 本ページは、本鑑定を受けた方にだけお送りしています。</footer>
+<footer>マリア<br><span class="nw">本ページは、</span><span class="nw">本鑑定を受けた方にだけ</span><span class="nw">お送りしています。</span></footer>
 
 <script>
 document.querySelectorAll('.copy button').forEach(function(b){
