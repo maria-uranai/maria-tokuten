@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>唯一愛結縁祈祷と霊結石</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: 夜空の表紙（ヒーロー）だけ暗く、本文は明るい便箋の一本道（最大36rem）。プランは縦に3枚、価格はいちばん大きく */
+:root{
+  --paper:#fbf8f3;
+  --card:#ffffff;
+  --ink:#1f2340;
+  --sub:#4a4f6a;
+  --navy:#16204a;
+  --gold:#a8822f;
+  --gold-bg:#f6eedb;
+  --rose:#b8576a;
+  --rose-bg:#fbe9ec;
+  --line:#e6dfd1;
+  --display:"Shippori Mincho","Yu Mincho","YuMincho","Hiragino Mincho ProN",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  color-scheme:light;
+}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.9;letter-spacing:.02em}
+h1,h2,h3{font-family:var(--display);font-weight:800;margin:0;text-wrap:balance;letter-spacing:.04em;line-height:1.5}
+p{margin:0}
+.inner{max-width:36rem;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+
+/* 表紙 */
+.hero{background:var(--navy) url("images/bg.jpg") center 30% / cover;color:#fff;text-align:center}
+.hero .inner{padding-block:3.2rem 3rem;display:flex;flex-direction:column;gap:1rem;background:linear-gradient(180deg,rgba(14,20,52,.25),rgba(14,20,52,.55))}
+.hero .kicker{font-size:.85rem;letter-spacing:.25em;color:#ecd9a8}
+.hero h1{font-size:clamp(1.75rem,7vw,2.4rem)}
+.hero p.lead{font-size:1rem;line-height:1.9;color:#fff}
+.hero .sign{font-family:var(--display);letter-spacing:.3em;color:#ecd9a8}
+
+main .inner{display:flex;flex-direction:column;gap:3.4rem;padding-block:2.8rem 4rem}
+section{display:flex;flex-direction:column;gap:1.2rem}
+h2{font-size:1.45rem;text-align:center;color:var(--navy)}
+h2 .en{display:block;font-family:var(--body);font-weight:700;font-size:.8rem;letter-spacing:.25em;color:var(--gold);margin-bottom:.2rem}
+.big{font-weight:700;color:var(--navy)}
+
+/* 内と外 */
+.duo{display:flex;flex-direction:column;gap:.9rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:.4rem}
+.box h3{font-size:1.15rem;color:var(--navy)}
+.box .role{display:inline-block;align-self:flex-start;font-size:.85rem;font-weight:700;color:var(--rose);background:var(--rose-bg);border-radius:999px;padding:.05rem .8rem}
+.plus{text-align:center;font-size:1.5rem;color:var(--gold);line-height:1}
+.result{background:var(--gold-bg);border-radius:14px;padding:1.1rem 1.2rem;text-align:center;font-weight:700;color:var(--navy)}
+
+/* 石 */
+.stones{display:flex;flex-direction:column;gap:.8rem}
+.stone{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem}
+.stone>div{min-width:0}
+.orb{width:72px;height:72px;border-radius:50%;box-shadow:0 4px 14px rgba(40,40,80,.18),inset -6px -8px 14px rgba(0,0,0,.18)}
+.orb.rutile{background:repeating-linear-gradient(62deg,transparent 0 9px,rgba(196,150,52,.8) 9px 10px,transparent 10px 17px),repeating-linear-gradient(-38deg,transparent 0 13px,rgba(214,170,74,.65) 13px 14px,transparent 14px 22px),radial-gradient(circle at 34% 30%,#fffdf4,#ece1c6 45%,#bca473 100%)}
+.orb.pearl{background:radial-gradient(circle at 34% 30%,#ffffff,#f6eee6 30%,#e8d6d8 58%,#cdb8c2 82%,#ad98a3 100%)}
+.orb.crystal{background:conic-gradient(from 20deg,rgba(255,255,255,.6),rgba(180,200,230,.3),rgba(255,255,255,.7),rgba(160,185,225,.25),rgba(255,255,255,.6)),radial-gradient(circle at 35% 30%,#ffffff,#e2ebf7 45%,#a3b8d6 100%)}
+.stone .tag{font-size:.85rem;font-weight:700;color:var(--gold)}
+.stone h3{font-size:1.15rem;color:var(--navy)}
+.stone p{font-size:.95rem;color:var(--sub);line-height:1.8}
+
+/* 手順 */
+ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1rem;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;align-items:start}
+ol.steps li>div{min-width:0}
+ol.steps li::before{content:counter(s);font-family:var(--display);font-weight:800;color:#fff;background:var(--navy);width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center}
+ol.steps b{display:block;font-size:1.05rem;color:var(--navy)}
+ol.steps span{font-size:.95rem;color:var(--sub)}
+.note{font-size:.95rem;color:var(--sub);text-align:center}
+.note strong{color:var(--rose)}
+
+/* プラン */
+.plans{display:flex;flex-direction:column;gap:1.4rem}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.5rem 1.3rem;display:flex;flex-direction:column;gap:.9rem}
+.plan.best{border:2px solid var(--gold);box-shadow:0 10px 30px rgba(168,130,47,.16)}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem}
+.badge{font-size:.85rem;font-weight:700;border-radius:999px;padding:.1rem .85rem;color:#fff;background:var(--navy)}
+.badge.gold{background:var(--gold)}
+.badge.rose{background:var(--rose)}
+.plan .type{font-size:.9rem;font-weight:700;color:var(--gold)}
+.plan h3{font-size:1.35rem;color:var(--navy)}
+.plan h3 .plus2{display:block;font-size:.95em}
+.plan p{color:var(--ink)}
+.incl{background:var(--paper);border-radius:12px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.incl .lbl{font-size:.85rem;font-weight:700;color:var(--sub)}
+.incl ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.3rem}
+.incl li{display:grid;grid-template-columns:1.2rem 1fr;gap:.3rem;font-size:.97rem}
+.incl li::before{content:"✓";color:var(--gold);font-weight:700}
+.incl li.only{color:var(--rose);font-weight:700}
+.incl li.only::before{color:var(--rose)}
+.price{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding-top:.3rem;font-variant-numeric:tabular-nums}
+.price .was{font-size:.95rem;color:var(--sub)}
+.price .was s{text-decoration-thickness:1.5px}
+.price .now{font-family:var(--display);font-weight:800;font-size:2.4rem;color:var(--rose);line-height:1.2}
+.price .now small{font-size:1rem;margin-right:.3rem;color:var(--ink);font-family:var(--body);font-weight:700}
+.price .now em{font-style:normal;font-size:1.1rem}
+.price .save{font-size:.9rem;font-weight:700;color:var(--gold);background:var(--gold-bg);border-radius:999px;padding:.05rem .9rem}
+.compare{overflow-x:auto}
+.compare table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--card);border-radius:12px;overflow:hidden}
+.compare th,.compare td{padding:.6rem .5rem;text-align:center;border-bottom:1px solid var(--line)}
+.compare th{font-family:var(--display);color:var(--navy);font-size:.95rem}
+.compare td:first-child,.compare th:first-child{text-align:left;color:var(--sub);font-weight:700}
+.compare .on{color:var(--gold);font-weight:700}
+.compare .off{color:#b9b4a8}
+.compare .col3{background:var(--gold-bg)}
+
+/* 特典 */
+.gift{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem}
+.gift h3{font-size:1.2rem;color:var(--navy)}
+.gift .val{font-size:.9rem;font-weight:700;color:var(--gold)}
+
+/* 申し込み */
+.cta{background:var(--navy);color:#fff;border-radius:18px;padding:1.8rem 1.3rem;text-align:center;display:flex;flex-direction:column;gap:1rem}
+.cta h2{color:#fff}
+.cta h2 .en{color:#ecd9a8}
+.cta p{color:#fff}
+.copy{display:flex;flex-direction:column;gap:.6rem}
+.copy button{font-family:var(--body);font-size:1rem;font-weight:700;color:var(--navy);background:#fff;border:0;border-radius:999px;padding:.75rem 1rem;cursor:pointer}
+.copy button:hover{background:#f6eedb}
+.copy button:focus-visible{outline:3px solid #ecd9a8;outline-offset:2px}
+.toast{min-height:1.5em;font-size:.92rem;color:#ecd9a8}
+.cta .small{font-size:.88rem;color:#d9dcea}
+footer{text-align:center;font-size:.85rem;color:var(--sub);padding-block:0 2.5rem}
+@media (max-width:380px){body{font-size:16px}.price .now{font-size:2.1rem}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <p class="kicker">鑑定を受けた方だけのご案内</p>
+    <h1>唯一愛結縁祈祷と<br>霊結石</h1>
+    <p class="lead">祈祷でご縁の糸を結び直し、<br>霊結石で、整った心を守り続ける。<br>鑑定書でお伝えした未来へ進むための、<br>わたくしからのサポートです。</p>
+    <p class="sign">藍沢マリア</p>
+  </div>
+</header>
+
+<main><div class="inner">
+
+<section aria-labelledby="h1s">
+  <h2 id="h1s"><span class="en">INSIDE &amp; OUTSIDE</span>祈祷で整え、石で守る</h2>
+  <p>想いが深い方ほど、心の奥に、誰にも話せない寂しさや疲れが少しずつ溜まっていきます。だからこそ、<span class="big">内側を整えることと、外側から守ること</span>の両方が大切です。</p>
+  <div class="duo">
+    <div class="box"><span class="role">内側から整える</span><h3>唯一愛結縁祈祷</h3><p>長く抱えてきた寂しさや張りつめた心の疲れを浄化し、魂を本来の澄んだ状態に戻して、ご縁の糸を結び直します。</p></div>
+    <p class="plus" aria-hidden="true">＋</p>
+    <div class="box"><span class="role">外側から守る</span><h3>霊結石</h3><p>整った心を、返事を待つ夜や不安な日の揺れから守り、望む未来を引き寄せる流れを保ち続けます。</p></div>
+  </div>
+  <p class="result">内と外の両方から整えることで、<br>望む未来へ進むスピードが上がっていきます</p>
+</section>
+
+<section aria-labelledby="h2s">
+  <h2 id="h2s"><span class="en">THREE STONES</span>霊結石に込める三つの石</h2>
+  <div class="stones">
+    <div class="stone"><div><p class="tag">引き寄せる石</p><h3>ルチルクォーツ</h3><p>透明な石の中に金の針が走る石。望むご縁と流れを引き寄せます。</p></div></div>
+    <div class="stone"><div><p class="tag">受け取る石</p><h3>パール</h3><p>やわらかな光をまとう石。愛を素直に受け取れる心を育てます。</p></div></div>
+    <div class="stone"><div><p class="tag">整えて守る石</p><h3>水晶</h3><p>澄みきった石。揺れやすい心を整え、守り続けます。</p></div></div>
+  </div>
+</section>
+
+<section aria-labelledby="h3s">
+  <h2 id="h3s"><span class="en">HANDMADE</span>霊結石ができるまで</h2>
+  <ol class="steps">
+    <li><div><b>波動を読む</b><span>鑑定書をもとに、あなたの願いの根っこにある波動を読み取ります。</span></div></li>
+    <li><div><b>石の粒を選ぶ</b><span>三つの石の中から、その波動に響き合う粒を一つずつ選びます。</span></div></li>
+    <li><div><b>浄化と調律</b><span>一粒ずつ浄化と調律を重ね、鑑定書でお伝えした守護神の光を留めます。</span></div></li>
+    <li><div><b>お守りに仕立てて届ける</b><span>腕に着けるお守りに仕立てて、お手もとへお届けします。</span></div></li>
+  </ol>
+  <p class="note">一本ずつ手作業で仕上げるため、<br><strong>霊結石は月に3本まで</strong>しかお作りできません。</p>
+</section>
+
+<section aria-labelledby="h4s">
+  <h2 id="h4s"><span class="en">PLANS</span>三つのプラン</h2>
+  <div class="plans">
+
+    <article class="plan">
+      <div class="badges"><span class="badge">人気No.2</span></div>
+      <p class="type">霊結石のみ</p>
+      <h3>霊結石「守護」</h3>
+      <p>返事を待つ夜の寂しさや不安を鎮め、ご自分を大切にできる落ち着きを取り戻すための霊結石です。</p>
+      <div class="incl"><p class="lbl">含まれるもの</p><ul><li>霊結石（ルチルクォーツ・パール・水晶）</li></ul></div>
+      <div class="price"><p class="was">通常 <s>84,800円</s></p><p class="now"><small>特別価格</small>34,800<em>円</em></p><p class="save">50,000円おトク</p></div>
+    </article>
+
+    <article class="plan">
+      <div class="badges"><span class="badge gold">人気No.1</span></div>
+      <p class="type">祈祷＋霊結石のセット</p>
+      <h3>霊結石「結縁」<span class="plus2">＋ 唯一愛結縁祈祷</span></h3>
+      <p>祈祷で心の澱を浄化してご縁の糸を結び直し、霊結石で、お相手様の態度に左右されない穏やかな心を守ります。内と外の両方から整える、いちばん選ばれているプランです。</p>
+      <div class="incl"><p class="lbl">含まれるもの</p><ul><li>唯一愛結縁祈祷（浄化の祈り・結縁の祈り）</li><li>霊結石（ルチルクォーツ・パール・水晶）</li></ul></div>
+      <div class="price"><p class="was">通常 <s>120,000円</s></p><p class="now"><small>特別価格</small>49,800<em>円</em></p><p class="save">70,200円おトク</p></div>
+    </article>
+
+    <article class="plan best">
+      <div class="badges"><span class="badge gold">満足度No.1</span><span class="badge rose">1名様限定</span></div>
+      <p class="type">祈祷＋霊結石の最上位セット</p>
+      <h3>霊結石「天命」<span class="plus2">＋ 唯一愛結縁・統合祈祷</span></h3>
+      <p>浄化の祈り、結縁の祈りに、<span class="big">天命の祈り</span>を重ねて一つに統合した、マリアの祈祷の中でいちばん深い祈祷です。鑑定書でお伝えした前世から続く、根本のブロックまで解き、あなた本来の力を目覚めさせます。</p>
+      <p>さらにこのプランの霊結石には、守護神のさらに上におられる<span class="big">高次の存在の霊力</span>を、祈りを重ねてたっぷりと宿します。三つのプランの中で、最も強い霊的エネルギーが込められた霊結石です。</p>
+      <div class="incl"><p class="lbl">含まれるもの</p><ul>
+        <li>唯一愛結縁・統合祈祷（浄化の祈り・結縁の祈り・天命の祈り）</li>
+        <li>霊結石（ルチルクォーツ・パール・水晶）</li>
+        <li class="only">高次の存在の霊力を宿す祈り（このプランだけ）</li>
+        <li class="only">霊視アフター鑑定 1回（このプランだけ・無料）</li>
+      </ul></div>
+      <div class="price"><p class="was">通常 <s>189,800円</s></p><p class="now"><small>特別価格</small>79,800<em>円</em></p><p class="save">110,000円おトク</p></div>
+    </article>
+
+  </div>
+
+  <div class="compare">
+    <table>
+      <thead><tr><th></th><th>守護</th><th>結縁</th><th class="col3">天命</th></tr></thead>
+      <tbody>
+        <tr><td>霊結石</td><td class="on">✓</td><td class="on">✓</td><td class="on col3">✓</td></tr>
+        <tr><td>浄化の祈り</td><td class="off">―</td><td class="on">✓</td><td class="on col3">✓</td></tr>
+        <tr><td>結縁の祈り</td><td class="off">―</td><td class="on">✓</td><td class="on col3">✓</td></tr>
+        <tr><td>天命の祈り</td><td class="off">―</td><td class="off">―</td><td class="on col3">✓</td></tr>
+        <tr><td>高次の存在の霊力</td><td class="off">―</td><td class="off">―</td><td class="on col3">✓</td></tr>
+        <tr><td>アフター鑑定</td><td class="off">―</td><td class="off">―</td><td class="on col3">1回</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="h5s">
+  <h2 id="h5s"><span class="en">AFTER SUPPORT</span>「天命」のプランの特典</h2>
+  <div class="gift">
+    <h3>霊視アフター鑑定</h3>
+    <p class="val">通常 6,980円相当 ／ 1回・無料</p>
+    <p>お相手様の様子に変化があったときや、こんなときどうすればいいの、と迷われたときに、ご質問を一つお送りください。わたくしが改めて波動を視て、文章でお答えいたします。</p>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="h6s">
+  <h2 id="h6s"><span class="en">HOW TO APPLY</span>お申し込み方法</h2>
+  <p>ご希望のプラン名を、マリアのLINEにひと言お送りください。お支払い方法をご案内いたします。</p>
+  <div class="copy" role="group" aria-label="プラン名をコピー">
+    <button type="button" id="c1" data-t="霊結石「守護」">「守護」のプラン名をコピー</button>
+    <button type="button" id="c2" data-t="霊結石「結縁」＋唯一愛結縁祈祷">「結縁」のプラン名をコピー</button>
+    <button type="button" id="c3" data-t="霊結石「天命」＋唯一愛結縁・統合祈祷">「天命」のプラン名をコピー</button>
+  </div>
+  <p class="toast" id="toast" aria-live="polite"></p>
+  <p class="small">特別価格は、詳細をお送りしてから24時間以内にご希望いただいた方に限ります。<br>ご予算やご状況もおありかと存じますので、決して無理のない範囲でご検討くださいね。</p>
+</section>
+
+</div></main>
+
+<footer>藍沢マリア ／ 本ページは、本鑑定を受けた方にだけお送りしています。</footer>
+
+<script>
+document.querySelectorAll('.copy button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.getAttribute('data-t'),toast=document.getElementById('toast');
+    function done(){toast.textContent='「'+t+'」をコピーしました。LINEに貼りつけてお送りください。';}
+    function fallback(){toast.textContent='プラン名：'+t+'（長押しで選んでコピーしてください）';}
+    try{navigator.clipboard.writeText(t).then(done,fallback);}catch(e){fallback();}
+  });
+});
+</script>
+</body>
+</html>
