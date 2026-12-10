@@ -169,6 +169,14 @@ body{line-break:strict}
 h1,h2,h3{word-break:auto-phrase}
 .limited .ttl,.plan .catch,.gift h3,.cta .small,footer{text-wrap:balance}
 @media (max-width:380px){body{font-size:16px}.price .now{font-size:2.1rem}}
+
+/* マリアのアイコン（ヒーローと署名） */
+.hero .byline{display:flex;flex-direction:column;align-items:center;gap:.45rem;margin-top:.3rem}
+.hero .avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;border:2px solid #ecd9a8;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.hero .byline .sign{margin:0}
+.signature{display:flex;align-items:center;justify-content:flex-end;gap:.7rem;margin-top:.6rem}
+.signature img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 4px 14px rgba(24,32,76,.18)}
+.signature p{margin:0;font-family:var(--display);font-weight:800;letter-spacing:.3em;color:var(--navy)}
 </style>
 </head>
 <body>
@@ -178,7 +186,7 @@ h1,h2,h3{word-break:auto-phrase}
     <p class="kicker">鑑定を受けた方だけのご案内</p>
     <h1>唯一愛結縁祈祷と<br>霊結石</h1>
     <p class="lead">祈祷でご縁の糸を結び直し、<br>霊結石で、整った心を守り続ける。<br>鑑定書でお伝えした未来へ進むための、<br>わたくしからのサポートです。</p>
-    <p class="sign">マリア</p>
+    <div class="byline"><img class="avatar" src="images/maria_icon.jpg" alt="マリア" width="88" height="88"><p class="sign">マリア</p></div>
   </div>
 </header>
 
