@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>唯一愛結縁祈祷と女神の雫</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: 夜空の表紙（ヒーロー）だけ暗く、本文は明るい便箋の一本道（最大36rem）。プランは縦に3枚、写真→名前→説明→含まれるもの→価格 */
+:root{
+  --paper:#fbf8f3;
+  --card:#ffffff;
+  --ink:#1f2340;
+  --sub:#4a4f6a;
+  --navy:#16204a;
+  --gold:#a8822f;
+  --gold-bg:#f6eedb;
+  --rose:#b8576a;
+  --rose-bg:#fbe9ec;
+  --line:#e6dfd1;
+  --mist:#e8ecf6;
+  --display:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+  --body:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+  color-scheme:light;
+}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.9;letter-spacing:.02em}
+h1,h2,h3{font-family:var(--display);font-weight:800;margin:0;text-wrap:balance;letter-spacing:.04em;line-height:1.5}
+p{margin:0}
+rt{font-family:var(--body);font-weight:500;font-size:.4em;letter-spacing:0;color:var(--gold)}
+.inner{max-width:36rem;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+
+/* 表紙 */
+.hero{background:var(--navy) url("../images/bg.jpg") center 30% / cover;color:#fff;text-align:center}
+.hero .inner{padding-block:3.2rem 3rem;display:flex;flex-direction:column;gap:1rem;background:linear-gradient(180deg,rgba(14,20,52,.25),rgba(14,20,52,.55))}
+.hero .kicker{font-size:.85rem;letter-spacing:.25em;color:#ecd9a8}
+.hero h1{font-size:clamp(1.75rem,7vw,2.4rem)}
+.hero p.lead{font-size:1rem;line-height:1.9;color:#fff}
+.hero .sign{font-family:var(--display);letter-spacing:.3em;color:#ecd9a8}
+
+main .inner{display:flex;flex-direction:column;gap:3.4rem;padding-block:2.8rem 4rem}
+section{display:flex;flex-direction:column;gap:1.2rem}
+h2{font-size:1.45rem;text-align:center;color:var(--navy)}
+h2 .en{display:block;font-family:var(--body);font-weight:700;font-size:.8rem;letter-spacing:.25em;color:var(--gold);margin-bottom:.2rem}
+.big{font-weight:700;color:var(--navy)}
+
+/* 女神の雫について */
+.why{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.3rem;display:flex;flex-direction:column;gap:.8rem}
+.why h3{font-size:1.15rem;color:var(--navy)}
+.dots{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.dots li{display:grid;grid-template-columns:1.1rem 1fr;gap:.4rem}
+.dots li::before{content:"";width:7px;height:7px;margin-top:.8em;background:var(--gold);transform:rotate(45deg)}
+.limited{background:var(--rose-bg);border-radius:14px;padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:.6rem}
+.limited .ttl{font-weight:700;color:var(--rose);text-align:center}
+.limited .dots li::before{background:var(--rose)}
+
+/* 内と外 */
+.duo{display:flex;flex-direction:column;gap:.9rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:.4rem}
+.box h3{font-size:1.15rem;color:var(--navy)}
+.box .role{display:inline-block;align-self:flex-start;font-size:.85rem;font-weight:700;color:var(--rose);background:var(--rose-bg);border-radius:999px;padding:.05rem .8rem}
+.plus{text-align:center;font-size:1.5rem;color:var(--gold);line-height:1}
+.result{background:var(--gold-bg);border-radius:14px;padding:1.1rem 1.2rem;text-align:center;font-weight:700;color:var(--navy)}
+
+/* 石 */
+.stones{display:flex;flex-direction:column;gap:.8rem}
+.stone{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem}
+.stone .tag{font-size:.85rem;font-weight:700;color:var(--gold)}
+.stone h3{font-size:1.15rem;color:var(--navy)}
+.stone p{font-size:.95rem;color:var(--sub);line-height:1.8}
+
+/* 手順 */
+ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1rem;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;align-items:start}
+ol.steps li>div{min-width:0}
+ol.steps li::before{content:counter(s);font-family:var(--display);font-weight:800;color:#fff;background:var(--navy);width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center}
+ol.steps b{display:block;font-size:1.05rem;color:var(--navy)}
+ol.steps span{font-size:.95rem;color:var(--sub)}
+.note{font-size:.95rem;color:var(--sub);text-align:center}
+.note strong{color:var(--rose)}
+
+/* 写真（額装） */
+.photo{position:relative;margin:0 -.3rem;border-radius:16px;padding:6px;background:radial-gradient(120% 90% at 50% 0%,#ffffff 0%,var(--mist) 70%,#d9dff0 100%);box-shadow:0 8px 24px rgba(22,32,74,.10)}
+.photo .frame{border:1px solid rgba(168,130,47,.55);border-radius:12px;overflow:hidden}
+.photo img{display:block;width:100%;height:auto}
+.photo .spark{position:absolute;color:var(--gold);font-size:1rem;line-height:1}
+.photo .s1{top:4px;left:8px}.photo .s2{top:4px;right:8px}.photo .s3{bottom:4px;left:8px}.photo .s4{bottom:4px;right:8px}
+.photo figcaption{text-align:center;font-family:var(--display);font-weight:700;font-size:.95rem;color:var(--navy);padding-top:.5rem;letter-spacing:.1em}
+.disclaimer{font-size:.85rem;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;line-height:1.8}
+
+/* プラン */
+.plans{display:flex;flex-direction:column;gap:1.4rem}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.5rem 1.3rem;display:flex;flex-direction:column;gap:.9rem}
+.plan.best{border:2px solid var(--gold);box-shadow:0 10px 30px rgba(168,130,47,.16)}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem}
+.badge{font-size:.85rem;font-weight:700;border-radius:999px;padding:.1rem .85rem;color:#fff;background:var(--navy)}
+.badge.gold{background:var(--gold)}
+.badge.rose{background:var(--rose)}
+.plan .type{font-size:.9rem;font-weight:700;color:var(--gold)}
+.plan h3{font-size:1.4rem;color:var(--navy)}
+.plan h3 .plus2{display:block;font-size:.85em}
+.plan .catch{font-family:var(--display);font-weight:700;color:var(--rose);font-size:1.02rem}
+.incl{background:var(--paper);border-radius:12px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.incl .lbl{font-size:.85rem;font-weight:700;color:var(--sub)}
+.incl ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.3rem}
+.incl li{display:grid;grid-template-columns:1.2rem 1fr;gap:.3rem;font-size:.97rem}
+.incl li::before{content:"✓";color:var(--gold);font-weight:700}
+.incl li.only{color:var(--rose);font-weight:700}
+.incl li.only::before{color:var(--rose)}
+.price{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding-top:.3rem;font-variant-numeric:tabular-nums}
+.price .was{font-size:.95rem;color:var(--sub)}
+.price .was s{text-decoration-thickness:1.5px}
+.price .now{font-family:var(--display);font-weight:800;font-size:2.4rem;color:var(--rose);line-height:1.2}
+.price .now small{font-size:1rem;margin-right:.3rem;color:var(--ink);font-family:var(--body);font-weight:700}
+.price .now em{font-style:normal;font-size:1.1rem}
+.price .save{font-size:.9rem;font-weight:700;color:var(--gold);background:var(--gold-bg);border-radius:999px;padding:.05rem .9rem}
+.price .split{margin-top:.35rem;font-size:.92rem;color:var(--ink)}
+.price .split strong{font-family:var(--display);font-size:1.15rem;color:var(--rose)}
+.compare{overflow-x:auto}
+.compare table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--card);border-radius:12px;overflow:hidden}
+.compare th,.compare td{padding:.6rem .45rem;text-align:center;border-bottom:1px solid var(--line)}
+.compare th{font-family:var(--display);color:var(--navy);font-size:.95rem}
+.compare td:first-child,.compare th:first-child{text-align:left;color:var(--sub);font-weight:700}
+.compare .on{color:var(--gold);font-weight:700}
+.compare .off{color:#b9b4a8}
+.compare .col3{background:var(--gold-bg)}
+
+/* 特典 */
+.giftgroup{display:flex;flex-direction:column;gap:.8rem}
+.giftgroup .ghead{font-weight:700;color:var(--navy);text-align:center}
+.gift{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem}
+.gift h3{font-size:1.15rem;color:var(--navy)}
+.gift .val{font-size:.9rem;font-weight:700;color:var(--gold)}
+
+/* お声（対話形式） */
+.talks{display:flex;flex-direction:column;gap:1.6rem}
+.talk{background:linear-gradient(180deg,var(--mist),#f3f1f8);border-radius:18px;padding:1rem .9rem 1.2rem;display:flex;flex-direction:column;gap:.8rem}
+.talk .who{align-self:center;font-size:.9rem;font-weight:700;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.15rem 1rem}
+.talk .from{max-width:88%}
+.talk .from a{display:block}
+.talk .from:has(a){max-width:100%}
+.talk .from img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 4px 14px rgba(22,32,74,.10)}
+.reply{display:flex;gap:.6rem;align-items:flex-start;justify-content:flex-end}
+.reply .icon{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 8px rgba(22,32,74,.15);order:2}
+.reply .rbody{min-width:0;max-width:82%;display:flex;flex-direction:column;gap:.2rem;align-items:flex-end;order:1}
+.reply .rname{font-size:.8rem;font-weight:700;color:var(--gold)}
+.reply .bubble{background:var(--navy);color:#fff;border-radius:16px;padding:.8rem 1rem;font-size:.95rem;line-height:1.85}
+
+/* 申し込み */
+.cta{background:var(--navy);color:#fff;border-radius:18px;padding:1.8rem 1.3rem;text-align:center;display:flex;flex-direction:column;gap:1rem}
+.cta h2{color:#fff}
+.cta h2 .en{color:#ecd9a8}
+.cta p{color:#fff}
+.copy{display:flex;flex-direction:column;gap:.6rem}
+.copy button{font-family:var(--body);font-size:1rem;font-weight:700;color:var(--navy);background:#fff;border:0;border-radius:999px;padding:.75rem 1rem;cursor:pointer}
+.copy button:hover{background:#f6eedb}
+.copy button:focus-visible{outline:3px solid #ecd9a8;outline-offset:2px}
+.toast{min-height:1.5em;font-size:.92rem;color:#ecd9a8}
+.cta .small{font-size:.88rem;color:#d9dcea}
+.talk .from .msg{background:#fff;border-radius:16px;padding:.75rem 1rem;font-size:.93rem;line-height:1.75;color:#33313b;box-shadow:0 4px 14px rgba(22,32,74,.10)}
+.vhead{font-weight:700;color:var(--navy);text-align:center;margin-top:.6rem}
+footer{text-align:center;font-size:.85rem;color:var(--sub);padding:0 18px 2.5rem}
+.nw{display:inline-block}
+p,li,.bubble,.disclaimer,.note{text-wrap:pretty}
+body{line-break:strict}
+h1,h2,h3{word-break:auto-phrase}
+.limited .ttl,.plan .catch,.gift h3,.cta .small,footer{text-wrap:balance}
+@media (max-width:380px){body{font-size:16px}.price .now{font-size:2.1rem}}
+
+/* マリアのアイコン（ヒーローと署名） */
+.hero .byline{display:flex;flex-direction:column;align-items:center;gap:.45rem;margin-top:.3rem}
+.hero .avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;border:2px solid #ecd9a8;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.hero .byline .sign{margin:0}
+.signature{display:flex;align-items:center;justify-content:flex-end;gap:.7rem;margin-top:.6rem}
+.signature img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 4px 14px rgba(24,32,76,.18)}
+.signature p{margin:0;font-family:var(--display);font-weight:800;letter-spacing:.3em;color:var(--navy)}
+
+/* ゴシック体（Noto Sans JP）に統一。本文はnote程度の太さ・濃さに */
+body{color:#2a2d3e;font-weight:400;-webkit-font-smoothing:auto}
+h1,h2,h3{font-weight:700;letter-spacing:.03em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <p class="kicker">鑑定を受けた方だけのご案内</p>
+    <h1>唯一愛結縁祈祷と<br>女神の雫</h1>
+    <p class="lead">祈祷でご縁の糸を結び直し、<br>女神の雫で、整った心を守り続ける。<br>鑑定書でお伝えした未来へ進むための、<br>私からのサポートです。</p>
+    <div class="byline"><img class="avatar" src="../images/maria_icon.jpg" alt="マリア" width="88" height="88"><p class="sign">マリア</p></div>
+  </div>
+</header>
+
+<main><div class="inner">
+
+<section aria-labelledby="h0s">
+  <h2 id="h0s"><span class="en">ABOUT</span>女神の雫について</h2>
+  <p>女神の雫は、鑑定書でお伝えした、あなただけの守護石の名前です。愛を授ける女神が、願いを抱く人の手のひらにそっと落とす、ひとしずくの光。その姿を思い描いて、名づけました。</p>
+  <div class="why">
+    <h3>なぜ、いま「石の力」なのか</h3>
+    <p>想いが深い方ほど、その想いを受け止めておく場所が必要です。けれど、誰にも話せない想いは、トーク画面の中や、ご自分の胸の内だけに溜まっていきがちです。</p>
+    <ul class="dots">
+      <li><span>石は古くから、祈りを留めて身に着ける「お守り」として大切にされてきました。</span></li>
+      <li><span>女神の雫には、鑑定書でお伝えした守護神の光を留めます。毎日あなたの手首で、その光が寄り添い続けます。</span></li>
+      <li><span>心が揺れたとき、手首の石にそっと触れるだけで、整えた心を思い出せます。</span></li>
+    </ul>
+  </div>
+  <div class="limited">
+    <p class="ttl"><span class="nw">【期間限定・特別価格】</span><span class="nw">でご案内しています</span></p>
+    <p>鑑定を受けた方の中でも、とくに今、ご縁が動こうとしている方にだけお送りしています。</p>
+    <ul class="dots">
+      <li><span>返事を待って胸を痛める毎日から抜け出し、心穏やかに過ごしたい</span></li>
+      <li><span>大切な人と、もう一度自然に言葉を交わせる関係になりたい</span></li>
+      <li><span>ご自分を大切にしながら、望む未来を迎えたい</span></li>
+    </ul>
+    <p>そんな願いをお持ちの方に、ぜひお届けしたいと願っております。</p>
+  </div>
+</section>
+
+
+
+
+<section aria-labelledby="h4s">
+  <h2 id="h4s"><span class="en">PLANS</span>三つのプラン</h2>
+  <div class="plans">
+
+    <article class="plan">
+      <figure class="photo"><div class="frame"><img src="images/hoshi.jpg" alt="女神の雫〈星灯〉のイメージ画像"></div></figure>
+      <div class="badges"><span class="badge">人気No.2</span></div>
+      <p class="type">女神の雫のみ</p>
+      <h3>女神の雫<span class="nw">〈<ruby>星灯<rt>ほしあかり</rt></ruby>〉</span></h3>
+      <p class="catch"><span class="nw">暗い夜にも、</span><span class="nw">足もとを照らし続ける灯り</span></p>
+      <p>返事を待つ夜の寂しさや、先の見えない不安を鎮め、ご自分を大切にできる落ち着きを取り戻すためのお守りです。星の灯りのように、どんなに暗い夜でも、あなたの足もとを静かに照らし続けます。はじめて石を迎える方におすすめのお守りです。</p>
+      <div class="incl"><p class="lbl">含まれるもの</p><ul>
+        <li>女神の雫〈星灯〉</li>
+        <li><span>特典：清めの水晶床<span class="nw">（浄化用さざれ水晶）</span></span></li>
+        <li><span>特典：結縁の祈り音<span class="nw">（ヒーリング音源）</span></span></li>
+      </ul></div>
+      <div class="price"><p class="was">通常 <s>84,800円</s></p><p class="now"><small>特別価格</small>34,800<em>円</em></p><p class="save">50,000円おトク</p><p class="split">3回分割なら　1回 <strong>11,600</strong>円 × 3回</p></div>
+    </article>
+
+    <article class="plan">
+      <figure class="photo"><div class="frame"><img src="images/tsuki.jpg" alt="女神の雫〈月結〉のイメージ画像"></div></figure>
+      <div class="badges"><span class="badge gold">人気No.1</span></div>
+      <p class="type">祈祷＋女神の雫のセット</p>
+      <h3>女神の雫<span class="nw">〈<ruby>月結<rt>つきむすび</rt></ruby>〉</span><span class="plus2">＋ 唯一愛結縁祈祷</span></h3>
+      <p class="catch"><span class="nw">ほどけかけたご縁の糸を、</span><span class="nw">月の光で結び直す</span></p>
+      <p>祈祷で心の澱を浄化してご縁の糸を結び直し、女神の雫で、お相手様の態度に左右されない穏やかな心を守ります。内と外の両方から整える、いちばん選ばれているプランです。</p>
+      <div class="incl"><p class="lbl">含まれるもの</p><ul>
+        <li><span>唯一愛結縁祈祷（<span class="nw">浄化の祈り・</span><span class="nw">結縁の祈り）</span></span></li>
+        <li>女神の雫〈月結〉</li>
+        <li>特典：祈祷のご報告書</li>
+        <li><span>特典：清めの水晶床<span class="nw">（浄化用さざれ水晶）</span></span></li>
+        <li><span>特典：結縁の祈り音<span class="nw">（ヒーリング音源）</span></span></li>
+      </ul></div>
+      <div class="price"><p class="was">通常 <s>120,000円</s></p><p class="now"><small>特別価格</small>49,800<em>円</em></p><p class="save">70,200円おトク</p><p class="split">3回分割なら　1回 <strong>16,600</strong>円 × 3回</p></div>
+    </article>
+
+    <article class="plan best">
+      <figure class="photo"><div class="frame"><img src="images/gyoko.jpg" alt="女神の雫〈暁光〉のイメージ画像"></div></figure>
+      <div class="badges"><span class="badge gold">満足度No.1</span></div>
+      <p class="type">祈祷＋女神の雫の最上位セット</p>
+      <h3>女神の雫<span class="nw">〈<ruby>暁光<rt>ぎょうこう</rt></ruby>〉</span><span class="plus2">＋ 唯一愛結縁・統合祈祷</span></h3>
+      <p class="catch"><span class="nw">長い夜を越えて、</span><span class="nw">夜明けの光へ</span></p>
+      <p>浄化の祈り、結縁の祈りに、<span class="big">天命の祈り</span>を重ねて一つに統合した、マリアの祈祷の中でいちばん深い祈祷です。鑑定書でお伝えした前世から続く、根本のブロックまで解き、あなた本来の力を目覚めさせます。</p>
+      <p>さらにこのプランの石には、守護神のさらに上におられる、<span class="big">愛を授ける女神の光</span>を、祈りを重ねてたっぷりと宿します。三つのプランの中で、女神の光そのものを宿すのは、この石だけです。</p>
+      <div class="incl"><p class="lbl">含まれるもの</p><ul>
+        <li><span>唯一愛結縁・統合祈祷（<span class="nw">浄化の祈り・</span><span class="nw">結縁の祈り・</span><span class="nw">天命の祈り）</span></span></li>
+        <li>女神の雫〈暁光〉</li>
+        <li class="only"><span>女神の光を宿す祈り<span class="nw">（このプランだけ）</span></span></li>
+        <li>特典：祈祷のご報告書</li>
+        <li><span>特典：清めの水晶床<span class="nw">（浄化用さざれ水晶）</span></span></li>
+        <li><span>特典：結縁の祈り音<span class="nw">（ヒーリング音源）</span></span></li>
+        <li class="only"><span>特典：霊視アフター鑑定 1回<span class="nw">（このプランだけ）</span></span></li>
+      </ul></div>
+      <div class="price"><p class="was">通常 <s>189,800円</s></p><p class="now"><small>特別価格</small>79,800<em>円</em></p><p class="save">110,000円おトク</p><p class="split">3回分割なら　1回 <strong>26,600</strong>円 × 3回</p></div>
+    </article>
+
+  </div>
+
+  <p class="note"><strong>分割払い</strong>もお選びいただけます。</p>
+  <p class="note">女神の雫は一本ずつ手作業で仕上げるため、<br><strong>月に3本まで</strong>しかお作りできません。</p>
+
+  <p class="disclaimer">※画像はイメージです。女神の雫は、お一人お一人の波動に合わせてお作りするオーダーメイドのため、実際にお届けする石の種類・色・形は、画像とは異なります。</p>
+
+  <div class="compare">
+    <table>
+      <thead><tr><th></th><th>星灯</th><th>月結</th><th class="col3">暁光</th></tr></thead>
+      <tbody>
+        <tr><td>女神の雫</td><td class="on">✓</td><td class="on">✓</td><td class="on col3">✓</td></tr>
+        <tr><td>清めの水晶床</td><td class="on">✓</td><td class="on">✓</td><td class="on col3">✓</td></tr>
+        <tr><td>結縁の祈り音</td><td class="on">✓</td><td class="on">✓</td><td class="on col3">✓</td></tr>
+        <tr><td>浄化の祈り</td><td class="off">―</td><td class="on">✓</td><td class="on col3">✓</td></tr>
+        <tr><td>結縁の祈り</td><td class="off">―</td><td class="on">✓</td><td class="on col3">✓</td></tr>
+        <tr><td>祈祷のご報告書</td><td class="off">―</td><td class="on">✓</td><td class="on col3">✓</td></tr>
+        <tr><td>天命の祈り</td><td class="off">―</td><td class="off">―</td><td class="on col3">✓</td></tr>
+        <tr><td>女神の光</td><td class="off">―</td><td class="off">―</td><td class="on col3">✓</td></tr>
+        <tr><td>アフター鑑定</td><td class="off">―</td><td class="off">―</td><td class="on col3">1回</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="h5s">
+  <h2 id="h5s"><span class="en">GIFTS</span>特典（すべて無料）</h2>
+  <div class="giftgroup">
+    <p class="ghead">すべてのプランに</p>
+    <div class="gift">
+      <h3><span class="nw">清めの水晶床</span><span class="nw">（浄化用さざれ水晶）</span></h3>
+      <p class="val">通常 5,000円相当</p>
+      <p>女神の雫を休ませる、小さな水晶の床です。夜、外した女神の雫をこの上に置くと、一日に受けた揺れが清められ、翌朝また澄んだ状態で身に着けられます。</p>
+    </div>
+    <div class="gift">
+      <h3><span class="nw">結縁の祈り音</span><span class="nw">（ヒーリング音源）</span></h3>
+      <p class="val">通常 4,000円相当</p>
+      <p>眠る前や、心が揺れたときに聴いていただく音です。女神の雫を手に包んで聴くと、整えた心の状態を思い出しやすくなります。</p>
+    </div>
+  </div>
+  <div class="giftgroup">
+    <p class="ghead">「月結」「暁光」に</p>
+    <div class="gift">
+      <h3>祈祷のご報告書</h3>
+      <p class="val">通常 6,980円相当</p>
+      <p>祈祷を終えたあとに、祈祷のあいだに私に視えたことと、これからの過ごし方を、あなたお一人に宛てた文章にしてお送りします。</p>
+    </div>
+  </div>
+  <div class="giftgroup">
+    <p class="ghead">「暁光」だけに</p>
+    <div class="gift">
+      <h3>霊視アフター鑑定（1回）</h3>
+      <p class="val">通常 6,980円相当</p>
+      <p>お相手様の様子に変化があったときや、こんなときどうすればいいの、と迷われたときに、ご質問を一つお送りください。私が改めて波動を視て、文章でお答えいたします。</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h7s">
+  <h2 id="h7s"><span class="en">VOICES</span>お受けになった方からのメッセージと、<br>マリアからのひと言</h2>
+  <p class="note">いただいたメッセージは、そのまま掲載しています。</p>
+  <p class="vhead">祈祷をお受けになった方から</p>
+  <p class="note">画像をタップすると、大きく表示できます。</p>
+  <div class="talks">
+    <div class="talk">
+      <p class="who">仕事終わりに彼からLINEが届いた方</p>
+      <div class="from"><a href="../images/pray2.jpg" target="_blank" rel="noopener"><img src="../images/pray2.jpg" alt="仕事終わりに彼からLINEが届いた方からのメッセージ（スクリーンショット）" loading="lazy"></a></div>
+      <div class="reply"><img class="icon" src="../images/maria_icon.jpg" alt="マリア" width="44" height="44"><div class="rbody"><p class="rname">マリアより</p><p class="bubble">お仕事を頑張った一日の終わりに届いた言葉ですね。焦らず、あなたらしい明るさで返してあげてくださいね。</p></div></div>
+    </div>
+    <div class="talk">
+      <p class="who">彼と会えることになった方</p>
+      <div class="from"><a href="../images/pray5.jpg" target="_blank" rel="noopener"><img src="../images/pray5.jpg" alt="彼と会えることになった方からのメッセージ（スクリーンショット）" loading="lazy"></a></div>
+      <div class="reply"><img class="icon" src="../images/maria_icon.jpg" alt="マリア" width="44" height="44"><div class="rbody"><p class="rname">マリアより</p><p class="bubble">お久しぶりのご報告、とても嬉しく拝見しました。短い時間でも、会えることはご縁の確かなしるしです。穏やかな笑顔で、楽しんできてくださいね。</p></div></div>
+    </div>
+    <div class="talk">
+      <p class="who">彼から電話が来た方</p>
+      <div class="from"><a href="../images/pray3.jpg" target="_blank" rel="noopener"><img src="../images/pray3.jpg" alt="彼から電話が来た方からのメッセージ（スクリーンショット）" loading="lazy"></a></div>
+      <div class="reply"><img class="icon" src="../images/maria_icon.jpg" alt="マリア" width="44" height="44"><div class="rbody"><p class="rname">マリアより</p><p class="bubble">体調がすぐれない中でも電話をくれたのは、あなたと話したい気持ちが、彼の中に確かにあった証です。</p></div></div>
+    </div>
+    <div class="talk">
+      <p class="who">祈祷の直後に変化があった方</p>
+      <div class="from"><a href="../images/pray1.jpg" target="_blank" rel="noopener"><img src="../images/pray1.jpg" alt="祈祷の直後に変化があった方からのメッセージ（スクリーンショット）" loading="lazy"></a></div>
+      <div class="reply"><img class="icon" src="../images/maria_icon.jpg" alt="マリア" width="44" height="44"><div class="rbody"><p class="rname">マリアより</p><p class="bubble">鳥肌が立ったのは、祈りが届いた瞬間を、あなたの魂が感じ取ったからです。返し方は、いつものあなたで大丈夫。飾らない言葉が、いちばん彼の心に届きます。</p></div></div>
+    </div>
+    <div class="talk">
+      <p class="who">長引いていた悩みが動いた方</p>
+      <div class="from"><a href="../images/pray4.jpg" target="_blank" rel="noopener"><img src="../images/pray4.jpg" alt="長引いていた悩みが動いた方からのメッセージ（スクリーンショット）" loading="lazy"></a></div>
+      <div class="reply"><img class="icon" src="../images/maria_icon.jpg" alt="マリア" width="44" height="44"><div class="rbody"><p class="rname">マリアより</p><p class="bubble">長いあいだ、おひとりで待ち続けてこられましたね。動き出した流れを、これからは大切に育てていきましょう。</p></div></div>
+    </div>
+  </div>
+  <p class="disclaimer">※唯一愛結縁祈祷をお受けになった方からのメッセージです（文中の「施術」は祈祷のことです）。感じ方や結果には個人差があり、同じ結果をお約束するものではありません。</p>
+  <p class="vhead">石を受け取った方から</p>
+  <div class="talks">
+    <div class="talk">
+      <p class="who">音信不通の彼を待っていた方</p>
+      <div class="from"><img src="../images/voice1.jpg" alt="音信不通の彼を待っていた方からのメッセージ" loading="lazy"></div>
+      <div class="reply"><img class="icon" src="../images/maria_icon.jpg" alt="マリア" width="44" height="44"><div class="rbody"><p class="rname">マリアより</p><p class="bubble">箱を開けた瞬間の涙は、石とあなたの波動が響き合った証です。彼からの連絡は、追いかけるのをやめて、ご自分を整えたからこそ届いたもの。これからも、その穏やかな波動を大切にしてくださいね。</p></div></div>
+    </div>
+    <div class="talk">
+      <p class="who">止まっていた彼から連絡が来た方</p>
+      <div class="from"><img src="../images/s13.jpg" alt="止まっていた彼から連絡が来た方からのメッセージ" loading="lazy"></div>
+      <div class="reply"><img class="icon" src="../images/maria_icon.jpg" alt="マリア" width="44" height="44"><div class="rbody"><p class="rname">マリアより</p><p class="bubble">止まっていた流れが動き出したのは、あなたの気持ちが落ち着き、彼への接し方が変わったからこそです。その穏やかさを、これからも大切にしてくださいね。</p></div></div>
+    </div>
+    <div class="talk">
+      <p class="who">久しぶりに彼から返信が来た方</p>
+      <div class="from"><img src="../images/s14.jpg" alt="久しぶりに彼から返信が来た方からのメッセージ" loading="lazy"></div>
+      <div class="reply"><img class="icon" src="../images/maria_icon.jpg" alt="マリア" width="44" height="44"><div class="rbody"><p class="rname">マリアより</p><p class="bubble">久しぶりの返信、本当によかったですね。不安がほどけて落ち着いたあなたの波動が、彼のもとへ届いたのだと、私は視ております。</p></div></div>
+    </div>
+    <div class="talk">
+      <p class="who">年下の彼の一言に揺れていた方</p>
+      <div class="from"><img src="../images/voice4.jpg" alt="年下の彼の一言に揺れていた方からのメッセージ" loading="lazy"></div>
+      <div class="reply"><img class="icon" src="../images/maria_icon.jpg" alt="マリア" width="44" height="44"><div class="rbody"><p class="rname">マリアより</p><p class="bubble">「最近落ち着いてるね」という彼の一言は、あなたの波動が整った何よりの証です。あなたが整うと、二人の空気が変わる。そのことに気づかれたことが、いちばん大きな変化です。</p></div></div>
+    </div>
+    <div class="talk">
+      <p class="who">3回目のご依頼をくださった方</p>
+      <div class="from"><img src="../images/s18.jpg" alt="3回目のご依頼をくださった方からのメッセージ" loading="lazy"></div>
+      <div class="reply"><img class="icon" src="../images/maria_icon.jpg" alt="マリア" width="44" height="44"><div class="rbody"><p class="rname">マリアより</p><p class="bubble">三度もご縁をいただき、ありがとうございます。時期によって必要な力が変わることを、ご自分で感じ取ってくださったこと、とても嬉しく思います。</p></div></div>
+    </div>
+    <div class="talk">
+      <p class="who">誰にも言えない恋に悩んでいた方</p>
+      <div class="from"><img src="../images/voice3.jpg" alt="誰にも言えない恋に悩んでいた方からのメッセージ" loading="lazy"></div>
+      <div class="reply"><img class="icon" src="../images/maria_icon.jpg" alt="マリア" width="44" height="44"><div class="rbody"><p class="rname">マリアより</p><p class="bubble">誰にも言えない想いを、ずっとお一人で抱えてこられたのですね。石が想いを受け止める場所になったことで心に余白が生まれ、その余白が、彼の言葉まで柔らかくしてくれました。</p></div></div>
+    </div>
+    <div class="talk">
+      <p class="who">いろいろな石を試してきた方</p>
+      <div class="from"><img src="../images/voice2.jpg" alt="いろいろな石を試してきた方からのメッセージ" loading="lazy"></div>
+      <div class="reply"><img class="icon" src="../images/maria_icon.jpg" alt="マリア" width="44" height="44"><div class="rbody"><p class="rname">マリアより</p><p class="bubble">石は、種類だけで選ぶものではございません。今のあなたの波動に合わせて選んだからこそ、「私のために来てくれた」と感じていただけたのです。眠れる夜が増えたこと、私も本当に嬉しく思います。</p></div></div>
+    </div>
+    <div class="talk">
+      <p class="who">占いも石も試し続けてきた方</p>
+      <div class="from"><img src="../images/voice6.jpg" alt="占いも石も試し続けてきた方からのメッセージ" loading="lazy"></div>
+      <div class="reply"><img class="icon" src="../images/maria_icon.jpg" alt="マリア" width="44" height="44"><div class="rbody"><p class="rname">マリアより</p><p class="bubble">たくさん試してこられた分、安心がすぐに消えてしまうつらさをご存じだったのですね。気休めではなく、ご自分の軸に戻れる感覚が続いていること、私も心から嬉しく思います。</p></div></div>
+    </div>
+  </div>
+  <p class="disclaimer">※メッセージは、以前お届けしたマリアの石（聖石）を受け取った方からのものです。感じ方や変化には個人差があります。</p>
+</section>
+
+<section class="cta" aria-labelledby="h6s">
+  <h2 id="h6s"><span class="en">HOW TO APPLY</span>お申し込み方法</h2>
+  <p><span class="nw">ご希望のプラン名を、</span><span class="nw">マリアのLINEに</span><span class="nw">ひと言お送りください。</span><br><span class="nw">お支払い方法を</span><span class="nw">ご案内いたします。</span><br><span class="nw">分割をご希望の方は、</span><span class="nw">「分割希望」と</span><span class="nw">添えてください。</span></p>
+  <div class="copy" role="group" aria-label="プラン名をコピー">
+    <button type="button" id="c1" data-t="女神の雫〈星灯〉">「女神の雫〈星灯〉」をコピー</button>
+    <button type="button" id="c2" data-t="女神の雫〈月結〉＋唯一愛結縁祈祷">「女神の雫〈月結〉」をコピー</button>
+    <button type="button" id="c3" data-t="女神の雫〈暁光〉＋唯一愛結縁・統合祈祷">「女神の雫〈暁光〉」をコピー</button>
+  </div>
+  <p class="toast" id="toast" aria-live="polite"></p>
+  <p class="small">特別価格は、<span class="nw">詳細をお送りしてから</span><span class="nw">24時間以内に</span><span class="nw">ご希望いただいた方に</span><span class="nw">限ります。</span><br>ご予算やご状況もおありかと存じますので、決して無理のない範囲でご検討くださいね。</p>
+</section>
+
+</div></main>
+
+<footer>マリア<br><span class="nw">本ページは、</span><span class="nw">本鑑定を受けた方にだけ</span><span class="nw">お送りしています。</span></footer>
+
+<script>
+document.querySelectorAll('.copy button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.getAttribute('data-t'),toast=document.getElementById('toast');
+    function done(){toast.textContent='「'+t+'」をコピーしました。LINEに貼りつけてお送りください。';}
+    function fallback(){toast.textContent='プラン名：'+t+'（長押しで選んでコピーしてください）';}
+    try{navigator.clipboard.writeText(t).then(done,fallback);}catch(e){fallback();}
+  });
+});
+</script>
+</body>
+</html>
